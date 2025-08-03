@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Meal Explorer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <h1>Meal Explorer</h1>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search meals...">
+        <button id="searchBtn">Search</button>
+        <button id="randomBtn">Random Meal</button>
+    </div>
+
+    <div id="categories" class="button-group"></div>
+
+    <div id="mealsContainer" class="meals-grid"></div>
+
+    <div id="mealModal" class="modal">
+        <div class="modal-content">
+            <span id="closeModal" class="close-button">&times;</span>
+            <div id="modalDetails"></div>
+        </div>
+    </div>
+
+    <p>Data from <a href="https://www.themealdb.com/api.php" target="_blank">TheMealDB API</a></p>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
