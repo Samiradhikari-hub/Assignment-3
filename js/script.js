@@ -6,6 +6,9 @@ const categories = document.getElementById("categories");
 const mealModal = document.getElementById("mealModal");
 const modalDetails = document.getElementById("modalDetails");
 const closeModal = document.getElementById("closeModal");
+const viewFavoritesBtn = document.getElementById("viewFavoritesBtn");
+const FAVORITES_KEY = 'favoriteMeals';
+
 
 // Load meal categories and create category filter buttons
 async function loadCategories() {
@@ -58,11 +61,17 @@ function showMeals(meals) {
         div.innerHTML = `
             <img src="${meal.strMealThumb}" alt="${meal.strMeal}">
             <h3>${meal.strMeal}</h3>
+            <button class="fav-btn">Fav</button>
         `;
+        div.querySelector(".fav-btn").onclick = (e) => {
+            e.stopPropagation(); 
+            addToFavorites(meal);
+        };
         div.onclick = () => loadMealDetails(meal.idMeal);
         mealsContainer.appendChild(div);
     });
 }
+
 
 // Load full details of a meal into modal
 async function loadMealDetails(id) {
@@ -78,6 +87,30 @@ async function loadMealDetails(id) {
     `;
     mealModal.style.display = "block";
 }
+
+// Add a meal to local favorites
+function addToFavorites(meal) {
+    let favorites = JSON.parse(localStorage.getItem(FAVORITES_KEY)) || [];
+    if (!favorites.find(m => m.idMeal === meal.idMeal)) {
+        favorites.push(meal);
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+        alert(`${meal.strMeal} added to favorites!`);
+    } else {
+        alert(`${meal.strMeal} is already in favorites.`);
+    }
+}
+
+// Show favorite meals saved in localStorage
+function showFavorites() {
+    const favorites = JSON.parse(localStorage.getItem(FAVORITES_KEY)) || [];
+    if (favorites.length === 0) {
+        mealsContainer.innerHTML = "<p>No favorite meals yet.</p>";
+    } else {
+        showMeals(favorites);
+    }
+}
+
+viewFavoritesBtn.onclick = showFavorites;
 
 // Close modal
 closeModal.onclick = () => {
